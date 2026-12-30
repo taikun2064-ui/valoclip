@@ -123,11 +123,11 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span id="dl-text">ValoClip をダウンロード</span>
         </a>
-        <span class="meta">ValoClip-2026-12-30-2.zip ・ 約 56 MB（中身は ValoClip.exe 1 つ）</span>
+        <span class="meta">ValoClip-2026-12-30-3.zip ・ 約 56 MB（中身は ValoClip.exe 1 つ）</span>
       </div>
       <div class="hash">
         確かめ用（zip の SHA-256）
-        <code>84D8B04F312C8DB6D93D86197FE5A86C15C1A999A524FF7C5642295DD2729706</code>
+        <code>B01255C91E8ADA3151EFC2C64AEF7E59FE6E8FC9B9228B2F0C7B81807FEC74AC</code>
       </div>
     </div>
   </header>
@@ -192,7 +192,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <div class="shot">
       <img src="settings.png" alt="ValoClip の画面の「動作設定」のページ。キルで保存する数、試合の録画、切り出しの範囲を選ぶボタンが並んでいる" width="440" height="1040" loading="lazy">
       <div style="display:grid;gap:10px;min-width:0">
-        <p><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> か、トレイのアイコンの左クリックで、画面の右端から出てきます。<kbd>Esc</kbd> で閉じます。VALORANT をしている間も開けますが、開いている間はキャラクターを動かせません。ゲームが最小化されるときは、VALORANT の画面をボーダーレスにしてみてください。</p>
+        <p><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> か、トレイのアイコンの左クリックで、画面の右端から出てきます。<kbd>Esc</kbd> で閉じます。VALORANT をしている間も開けますが、開いている間はキャラクターを動かせず、キルも数えません。フルスクリーンではゲームが最小化されるので、試合の外で開くのがおすすめです。</p>
         <ul class="plain">
           <li><b>状態</b>：インスタントリプレイとキルログの様子、保存先のフォルダ</li>
           <li><b>動作設定</b>：何キルで保存するか（1 キル以上〜ACE だけ）、試合を丸ごと録画するか、切り出す範囲</li>
@@ -224,12 +224,12 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     </div>
   </section>
 
-  <footer>ValoClip ・ 2026-12-30 版（2） ・ Created by I.T. with Claude</footer>
+  <footer>ValoClip ・ 2026-12-30 版（3） ・ Created by I.T. with Claude</footer>
 </div>
 
 <script>
   // zip のダウンロードのリンク（GitHub のリリース）
-  const DOWNLOAD_URL = "https://github.com/taikun2064-ui/valoclip/releases/download/v2026-12-30-2/ValoClip-2026-12-30-2.zip";
+  const DOWNLOAD_URL = "https://github.com/taikun2064-ui/valoclip/releases/download/v2026-12-30-3/ValoClip-2026-12-30-3.zip";
   const dl = document.getElementById("dl");
   if (DOWNLOAD_URL) {
     dl.href = DOWNLOAD_URL;
