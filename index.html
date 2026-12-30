@@ -123,11 +123,11 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span id="dl-text">ValoClip をダウンロード</span>
         </a>
-        <span class="meta">ValoClip-2026-12-30-5.zip ・ 約 56 MB（中身は ValoClip.exe 1 つ）</span>
+        <span class="meta">ValoClip-2026-12-30-6.zip ・ 約 56 MB（中身は ValoClip.exe 1 つ）</span>
       </div>
       <div class="hash">
         確かめ用（zip の SHA-256）
-        <code>35BB54D5B6486B5ADB89D8FB25D1F571BACD75D2D6FA8F7EB53C7B4C658C2097</code>
+        <code>2B5338C53BDE80898FCACF51F64B5DF07B83CCE51157B8257600A74BE25DBCC8</code>
       </div>
     </div>
   </header>
@@ -212,6 +212,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
       <details><summary>試合中に通知が出て邪魔にならない？</summary><p>試合中は Windows の通知を出しません。結果はトレイのアイコンの右クリックのメニューに出ます。</p></details>
       <details><summary>パソコンが重くならない？</summary><p>ゲームをしている間は、仕分けや切り出しなどの重い処理を止め、ゲームが終わってから続けます。試合中はキルログの小さな範囲を見ているだけです。</p></details>
       <details><summary>新しい版はどうやって入れる？</summary><p>2026-12-30 版（5）からは自動で入ります。ValoClip が新しい版を見つけると、ゲーム中や、Steam・Riot Client などの窓を開いている間を避けて落とし、数秒で入れ替わります。設定とクリップはそのまま残ります。版（4）までの人は、ValoClip を終了してから、このページの新しい ValoClip.exe に 1 回だけ手で入れ替えてください。</p></details>
+      <details><summary>不具合を知らせたい</summary><p>ValoClip の画面の「状態」のページのいちばん下にある「Gmail で送る」か「メールのアプリで送る」を押します（2026-12-30 版（6）から）。記録がコピーされ、宛先の入ったメールの画面が開くので、本文で <kbd>Ctrl</kbd> + <kbd>V</kbd> を押して貼り付け、何が起きたかを書いて送ってください。</p></details>
       <details><summary>やめたいとき・消したいとき</summary><p>「基本設定」の「ValoClip を終了する」か、トレイのアイコンの右クリック →「終了」で止まります。消すときは、先に「Windows の起動時に開く」をオフにしてから、ValoClip.exe を消してください。設定はレジストリの <code>HKEY_CURRENT_USER\Software\PC-extend</code>、記録は <code>%LOCALAPPDATA%\PC-extend</code> にあり、要らなければ消してかまいません。</p></details>
     </div>
   </section>
@@ -219,18 +220,18 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <section aria-labelledby="h-note">
     <h2 id="h-note">知っておいてほしいこと</h2>
     <div class="note">
-      <p>クリップや画面をインターネットに送ることはありません。新しい版があるかを見て落とすために GitHub と通信しますが、名前やクリップなどの中身は送りません（ほかのサイトを見るときと同じように、IP アドレスは GitHub に伝わります）。「スマホで見る」をオンにしたときだけ、同じ Wi-Fi のスマホから見られるようにします（初めてオンにするとき、ファイアウォールの許可のために管理者の確認が 1 回出ます）。</p>
+      <p>クリップや画面をインターネットに送ることはありません。新しい版があるかを見て落とすために GitHub と通信しますが、名前やクリップなどの中身は送りません（ほかのサイトを見るときと同じように、IP アドレスは GitHub に伝わります）。不具合を知らせるボタンも、自動では送りません。貼り付ける記録には、クリップの名前と保存した時刻などが入ります（Windows の利用者名の入ったフォルダの場所は伏せます）。送る前に中身を見られます。「スマホで見る」をオンにしたときだけ、同じ Wi-Fi のスマホから見られるようにします（初めてオンにするとき、ファイアウォールの許可のために管理者の確認が 1 回出ます）。</p>
       <p>個人で作ったアプリで、署名もしていません。動作の保証はできないので、気になる人は使わないでください。</p>
       <p>韓国語・英語の表示の VALORANT でも動くようにしていますが、日本語の表示ほどは確かめていません。</p>
     </div>
   </section>
 
-  <footer>ValoClip ・ 2026-12-30 版（5） ・ Created by I.T. with Claude</footer>
+  <footer>ValoClip ・ 2026-12-30 版（6） ・ Created by I.T. with Claude</footer>
 </div>
 
 <script>
   // zip のダウンロードのリンク（GitHub のリリース）
-  const DOWNLOAD_URL = "https://github.com/taikun2064-ui/valoclip/releases/download/v2026-12-30-5/ValoClip-2026-12-30-5.zip";
+  const DOWNLOAD_URL = "https://github.com/taikun2064-ui/valoclip/releases/download/v2026-12-30-6/ValoClip-2026-12-30-6.zip";
   const dl = document.getElementById("dl");
   if (DOWNLOAD_URL) {
     dl.href = DOWNLOAD_URL;
