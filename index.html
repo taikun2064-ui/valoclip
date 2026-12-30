@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ValoClip</title>
+<meta name="description" content="VALORANT のマルチキルを NVIDIA App のインスタントリプレイで自動で保存し、キルの前後を切り出す Windows アプリ ValoClip の配布と案内のページ。必要なもの、入れ方、NVIDIA App の設定、使い方、困ったときの答えを 1 列で載せている。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* レイアウト：1 列の読み物。上にダウンロードの帯、下に手順と注意を順に並べる */
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --fg: #17181d;
+  --muted: #5b5e6b;
+  --line: #dfe0e6;
+  --accent: #e2394a;
+  --accent-ink: #ffffff;
+  --accent-soft: #fde8ea;
+  --code-bg: #eceef3;
+  --display: "Chakra Petch", "Zen Kaku Gothic New", system-ui, sans-serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15161b; --surface: #1e2027; --fg: #ececf1; --muted: #a2a5b3; --line: #30323c;
+    --accent: #ff5363; --accent-ink: #15161b; --accent-soft: #3a1d22; --code-bg: #262832;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15161b; --surface: #1e2027; --fg: #ececf1; --muted: #a2a5b3; --line: #30323c;
+  --accent: #ff5363; --accent-ink: #15161b; --accent-soft: #3a1d22; --code-bg: #262832;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+img { max-width: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15.5px; line-height: 1.8; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; display: grid; gap: 44px; }
+h1, h2 { font-family: var(--display); text-wrap: balance; line-height: 1.3; margin: 0; }
+h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); letter-spacing: 0.01em; display: flex; align-items: center; gap: 14px; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.02rem; margin: 0; }
+p { margin: 0; }
+code, .mono { font-family: var(--mono); font-size: 0.86em; background: var(--code-bg); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+kbd { font-family: var(--mono); font-size: 0.85em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; background: var(--surface); white-space: nowrap; }
+section { display: grid; gap: 14px; }
+.eyebrow { font-family: var(--display); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 40em; }
+
+/* 上の帯 */
+.hero { display: grid; gap: 18px; }
+.mark { width: 46px; height: 46px; flex: none; }
+.get { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 14px; }
+.get-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 8px; font-size: 1.02rem; }
+.btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+.meta { color: var(--muted); font-size: 0.9rem; }
+.hash { display: grid; gap: 4px; font-size: 0.82rem; color: var(--muted); min-width: 0; }
+.hash code { display: block; padding: 6px 8px; }
+
+/* 必要なもの */
+.needs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px; }
+.need { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface); display: grid; gap: 2px; align-content: start; }
+.need b { font-size: 0.95rem; }
+.need span { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+/* 手順（順番が意味を持つので番号を付ける） */
+ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 12px; }
+ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+ol.steps > li::before { content: counter(s); font-family: var(--display); font-weight: 700; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 0.95rem; margin-top: 2px; }
+ol.steps > li > div { min-width: 0; display: grid; gap: 2px; }
+.sub { color: var(--muted); font-size: 0.92rem; }
+
+ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.does { display: grid; gap: 10px; }
+.do { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.do:first-child { border-top: 0; padding-top: 0; }
+.do .when { font-family: var(--display); font-weight: 600; font-size: 0.86rem; color: var(--accent); letter-spacing: 0.04em; }
+@media (max-width: 480px) { .do { grid-template-columns: 1fr; gap: 2px; } }
+
+.folders { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.folders table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.folders th, .folders td { text-align: left; padding: 9px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+.folders tr:first-child th { border-top: 0; }
+.folders th { font-weight: 700; background: var(--code-bg); white-space: nowrap; }
+
+.shot { display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 20px; align-items: start; }
+.shot img { border-radius: 10px; border: 1px solid var(--line); width: 100%; height: auto; display: block; }
+@media (max-width: 560px) { .shot { grid-template-columns: 1fr; } .shot img { max-width: 300px; } }
+
+.note { border-left: 3px solid var(--accent); background: var(--surface); padding: 12px 16px; border-radius: 0 8px 8px 0; display: grid; gap: 6px; }
+.faq { display: grid; gap: 8px; }
+details { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 10px 14px; }
+summary { cursor: pointer; font-weight: 700; }
+details[open] summary { margin-bottom: 6px; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 18px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">VALORANT のクリップを自動で保存・切り出し</div>
+    <h1>
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="3.5"/>
+        <path d="M24 4v10M24 34v10M4 24h10M34 24h10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="37" cy="10" r="6" fill="var(--accent)"/>
+      </svg>
+      ValoClip
+    </h1>
+    <p class="lead">試合中にマルチキルを取ると、NVIDIA App のインスタントリプレイを自動で保存し、試合が終わるとキルの前後だけを切り出します。今まで撮りためたクリップも、何キルかでフォルダに仕分けられます。</p>
+
+    <div class="get">
+      <div class="get-row">
+        <a class="btn" id="dl" href="#" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="dl-text">ValoClip をダウンロード</span>
+        </a>
+        <span class="meta">ValoClip-2026-12-30.zip ・ 約 56 MB（中身は ValoClip.exe 1 つ）</span>
+      </div>
+      <div class="hash">
+        確かめ用（zip の SHA-256）
+        <code>DF67545A43F20B067177BCD934918F3DBC32CBD9C431D3CAB36C4BBC97F59016</code>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-needs">
+    <h2 id="h-needs">必要なもの</h2>
+    <div class="needs">
+      <div class="need"><b>Windows 10 / 11（64 ビット）</b><span>.NET などを別に入れる必要はありません。</span></div>
+      <div class="need"><b>インスタントリプレイが使える NVIDIA のグラフィックボード</b><span>この機能で録画します。NVIDIA App が入っていても、機種によっては使えません。</span></div>
+      <div class="need"><b>NVIDIA App の「ゲーム内オーバーレイ」</b><span>自分でオンにしておいてください。オフだと録画できず、ValoClip からはオンにできません。</span></div>
+      <div class="need"><b>録画の画質 1080p 以上</b><span>720p だとマルチキルの数字が読めません。</span></div>
+    </div>
+    <div class="note">
+      <h3>使えるか、先に試す</h3>
+      <p>NVIDIA App でゲーム内オーバーレイをオンにして、<kbd>Alt</kbd> + <kbd>Z</kbd>（最初の設定のキー）を押します。出てきた画面でインスタントリプレイをオンにできれば、録画の準備はできています。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-install">
+    <h2 id="h-install">入れ方</h2>
+    <ol class="steps">
+      <li><div><h3>zip をダウンロードして展開する</h3><p class="sub">zip を右クリック →「すべて展開」。</p></div></li>
+      <li><div><h3>ValoClip.exe を好きなフォルダに置く</h3><p class="sub">ダウンロードのフォルダに置いたままでも動きますが、「ドキュメント」の中などに専用のフォルダを作って置くのがおすすめです。あとで動かすと、Windows の起動時に開く設定がもう一度要ります。</p></div></li>
+      <li><div><h3>ValoClip.exe を開く</h3><p class="sub">署名していないアプリなので、「Windows によって PC が保護されました」と出ることがあります。そのときは「詳細情報」→「実行」を押してください。初めて開くときは、中の部品を展開するので数秒かかります。</p></div></li>
+      <li><div><h3>画面右下のトレイに照準のアイコンが出たら完了</h3><p class="sub">初めて開いたときは、ValoClip の画面が「使い方」のページで開きます。</p></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-nvidia">
+    <h2 id="h-nvidia">NVIDIA App で設定すること</h2>
+    <ul class="plain">
+      <li>NVIDIA App を入れ、<b>ゲーム内オーバーレイ</b>をオンにする（インスタントリプレイに要ります）。</li>
+      <li>インスタントリプレイの長さは <b>3 分</b>がおすすめです。ラウンド 1 本が必ず入ります。</li>
+      <li>録画の画質（解像度）は 1080p 以上にしてください。</li>
+      <li>インスタントリプレイは、VALORANT を起動したときに ValoClip が自動でオンにします。保存のキーなどは NVIDIA App の設定から読むので、変えていても大丈夫です。</li>
+      <li>VALORANT の画面はフルスクリーンのままで大丈夫です。ValoClip の「状態」のページでキルログが「画面が読めていない」になるときだけ、ボーダーレスにしてみてください。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-does">
+    <h2 id="h-does">ValoClip がすること</h2>
+    <div class="does">
+      <div class="do"><div class="when">起動したとき</div><p>インスタントリプレイがオフなら、オンにします。</p></div>
+      <div class="do"><div class="when">試合中</div><p>画面右上のキルログを見て、1 ラウンドで決めた数のキル（最初は 3 キル以上）を取ったら、そのラウンドが終わったところでインスタントリプレイを保存します。デスマッチ・チームデスマッチなどでは保存しません。</p></div>
+      <div class="do"><div class="when">閉じたあと</div><p>VALORANT を閉じると、保存したクリップの音ズレを直し、キルの前後だけを「編集後」フォルダに切り出します。</p></div>
+      <div class="do"><div class="when">好きなとき</div><p>「仕分け・編集」のページから、今までのクリップを何キルかでフォルダに分けて切り出せます。1 本 1 分ほどかかり、ゲームをしている間は止まります。</p></div>
+    </div>
+    <div class="folders" role="region" aria-label="仕分け先のフォルダ" tabindex="0">
+      <table>
+        <tr><th>フォルダ（最初の名前）</th><th>入るもの</th></tr>
+        <tr><td><code>ace</code> <code>4kill</code> <code>3kill</code> <code>2kill</code> <code>1kill</code></td><td>そのキル数のクリップ。中の「編集後」に切り出しが入ります。</td></tr>
+        <tr><td><code>観戦クリップ</code></td><td>自分のキルが見つからなかったもの（観戦中のクリップなど）。切り出しません。</td></tr>
+      </table>
+    </div>
+    <p class="sub">フォルダの名前は「仕分け・編集」のページで変えられます。元のクリップは消さず、切り出しは別のファイルとして作ります。撮ってから 7 日以内のクリップは、最初の設定では仕分けません。</p>
+  </section>
+
+  <section aria-labelledby="h-panel">
+    <h2 id="h-panel">ValoClip の画面</h2>
+    <div class="shot">
+      <img src="settings.png" alt="ValoClip の画面の「動作設定」のページ。キルで保存する数、試合の録画、切り出しの範囲を選ぶボタンが並んでいる" width="440" height="1040" loading="lazy">
+      <div style="display:grid;gap:10px;min-width:0">
+        <p><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> か、トレイのアイコンの左クリックで、画面の右端から出てきます。<kbd>Esc</kbd> で閉じます。VALORANT が動いている間は開きません（キーはゲームに届きます）。</p>
+        <ul class="plain">
+          <li><b>状態</b>：インスタントリプレイとキルログの様子、保存先のフォルダ</li>
+          <li><b>動作設定</b>：何キルで保存するか（1 キル以上〜ACE だけ）、試合を丸ごと録画するか、切り出す範囲</li>
+          <li><b>仕分け・編集</b>：今までのクリップの仕分け、フォルダの名前</li>
+          <li><b>使い方</b>：このページとほぼ同じ説明</li>
+          <li><b>基本設定</b>：開くキー、スマホで見る、Windows の起動時に開く、終了</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-faq">
+    <h2 id="h-faq">困ったとき</h2>
+    <div class="faq">
+      <details><summary>保存されない</summary><p>VALORANT を起動したまま、トレイのアイコンを左クリックすると小さな窓に様子が出ます。キルログが「見張り中」になっているか見てください。「画面が読めていない」なら、VALORANT の画面をボーダーレスにすると直るかもしれません。NVIDIA App のゲーム内オーバーレイがオフだと、インスタントリプレイが動きません。</p></details>
+      <details><summary>切り出しのキル数が違う</summary><p>画面の読み取りで数えているので、ときどき間違えます。元のクリップはそのまま残っているので、元の方を見てください。</p></details>
+      <details><summary>試合中に通知が出て邪魔にならない？</summary><p>試合中は Windows の通知を出しません。結果はトレイのアイコンの右クリックのメニューに出ます。</p></details>
+      <details><summary>パソコンが重くならない？</summary><p>ゲームをしている間は、仕分けや切り出しなどの重い処理を止め、ゲームが終わってから続けます。試合中はキルログの小さな範囲を見ているだけです。</p></details>
+      <details><summary>やめたいとき・消したいとき</summary><p>「基本設定」の「ValoClip を終了する」か、トレイのアイコンの右クリック →「終了」で止まります。消すときは、先に「Windows の起動時に開く」をオフにしてから、ValoClip.exe を消してください。設定はレジストリの <code>HKEY_CURRENT_USER\Software\PC-extend</code>、記録は <code>%LOCALAPPDATA%\PC-extend</code> にあり、要らなければ消してかまいません。</p></details>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-note">
+    <h2 id="h-note">知っておいてほしいこと</h2>
+    <div class="note">
+      <p>クリップや画面をインターネットに送ることはありません。「スマホで見る」をオンにしたときだけ、同じ Wi-Fi のスマホから見られるようにします（初めてオンにするとき、ファイアウォールの許可のために管理者の確認が 1 回出ます）。</p>
+      <p>個人で作ったアプリで、署名もしていません。動作の保証はできないので、気になる人は使わないでください。</p>
+      <p>韓国語・英語の表示の VALORANT でも動くようにしていますが、日本語の表示ほどは確かめていません。</p>
+    </div>
+  </section>
+
+  <footer>ValoClip ・ 2026-12-30 版 ・ Created by I.T. with Claude</footer>
+</div>
+
+<script>
+  // zip のダウンロードのリンク（GitHub のリリース）
+  const DOWNLOAD_URL = "https://github.com/taikun2064-ui/valoclip/releases/download/v2026-12-30/ValoClip-2026-12-30.zip";
+  const dl = document.getElementById("dl");
+  if (DOWNLOAD_URL) {
+    dl.href = DOWNLOAD_URL;
+  } else {
+    dl.setAttribute("aria-disabled", "true");
+    document.getElementById("dl-text").textContent = "ダウンロードのリンクは準備中";
+  }
+</script>
+
+</body></html>
